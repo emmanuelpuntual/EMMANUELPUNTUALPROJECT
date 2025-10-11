@@ -5,13 +5,10 @@
     <title>{% block title %}Welcome!{% endblock %}</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
     {% block stylesheets %}{% endblock %}
-    {% block javascripts %}
-        {% block importmap %}{{ importmap('app') }}{% endblock %}
-    {% endblock %}
+    {{ encore_entry_link_tags('app') }}
+    {% block javascripts %}{% endblock %}
 
     <style>
-
-
      @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto+Slab:wght@700&display=swap');
 
       /* Reset */
@@ -30,57 +27,53 @@
         flex-direction: column;
       }
 
-
-/*NAVIGATION PART*/
-    nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 40px;   /* reduced vertical padding */
-  height: 80px;         /* fixed navbar height */
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  background: hsl(123, 61%, 60%);
-  z-index: 1000;
-}
+      /* NAVIGATION PART */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 40px;
+        height: 80px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: hsla(123, 71%, 20%, 1.00);
+        z-index: 1000;
+      }
 
       .logo img {
-  height: 200px;      /* make it bigger */
-  width: auto;       /* keep proportions */
-  display: block;    
-  object-fit: contain;
-  margin-top: 115px; /* adjust positioning upward */
+        height: 200px;
+        width: auto;
+        display: block;    
+        object-fit: contain;
+        margin-top: 115px;
+        m
       }
 
       nav .nav-links {
         display: flex;
         align-items: center;
         gap: 25px;
-        
-        
       }
 
       nav ul {
         list-style: none;
         display: flex;
         gap: 25px;
-         
       }
 
-/* FONT PARA NAVIGATIONS */
+      /* FONT FOR NAVIGATION */
       nav ul li a {
         text-decoration: none;
         color: black;
         font-size: 1rem;
         transition: 0.3s;
-         font-family: 'Roboto Slab', serif;
-        
+        font-family: 'Roboto Slab', serif;
       }
 
       nav ul li a:hover {
-        color: #ffd700; /* gold hover */
+        color: #ffd700;
       }
 
       /* Login Button */
@@ -103,21 +96,181 @@
       /* Main Button */
       .btn {
         display: inline-block;
-        padding: 12px 25px;
-        font-size: 1rem;
-        color: #7ce941ff;
-        background: white;
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        color: white;
+        background: #2E7D32;
         border: none;
-        border-radius: 25px;
+        border-radius: 8px;
         text-decoration: none;
         transition: 0.3s;
-        margin-top: 120px; /* push below navbar */
-        align-self: center;
+        cursor: pointer;
       }
 
       .btn:hover {
-        background: #2b13dfff;
-        transform: scale(1.05);
+        background: #ffd700;
+        color: black;
+      }
+
+      /* DASHBOARD LAYOUT */
+      .dashboard {
+        display: flex;
+        margin-top: 100px; /* below navbar */
+        min-height: calc(100vh - 160px); /* account for navbar + footer */
+        padding: 20px;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 220px;
+        background: #1b5e20;
+        padding: 20px;
+        border-radius: 10px;
+      }
+
+      .sidebar ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .sidebar ul li {
+        margin-bottom: 15px;
+      }
+
+      .sidebar ul li a {
+        color: white;
+        text-decoration: none;
+        font-size: 1rem;
+        transition: 0.3s;
+      }
+
+      .sidebar ul li a:hover {
+        color: #ffd700;
+      }
+
+      .content-wrapper {
+        flex: 1;
+        display: flex;
+        justify-content: center;  /* horizontal */
+        align-items: center;      /* vertical */
+        padding-top: 80px;        /* keep space for navbar */
+      }
+
+      /* Content Box */
+      .content {
+        background: white;
+        color: black;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+        max-width: 900px;
+        width: 100%;
+        text-align: center;
+      }
+
+      /* Table Styling */
+      .content table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+      }
+
+      .content th, .content td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+      }
+
+      .content th {
+        background: #2E7D32;
+        color: white;
+      }
+
+      table {
+        margin: 20px auto; 
+        width: 90%;        
+      }
+
+      table thead {
+        background: #2E7D32;
+        color: white;
+      }
+
+      table th, table td {
+        padding: 12px;
+        border: 1px solid #ddd;
+        text-align: left;
+      }
+
+      table tr:nth-child(even) {
+        background: #f9f9f9;
+      }
+
+      table tr:hover {
+        background: #f1f1f1;
+      }
+
+      table a {
+        text-decoration: none;
+        color: #2E7D32;
+        font-weight: bold;
+      }
+
+      table a:hover {
+        color: #ffd700;
+      }
+
+      /* CRUD Enhancements */
+      .page-title {
+        margin-bottom: 20px;
+        font-size: 1.5rem;
+        color: #2E7D32;
+        text-align: left;
+      }
+
+      .form-box {
+        max-width: 600px;
+        margin: auto;
+        text-align: left;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-group label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 5px;
+        color: #333;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+      }
+
+      .form-actions {
+        margin-top: 20px;
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn-secondary {
+        padding: 10px 20px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        background: #f9f9f9;
+        text-decoration: none;
+        color: #333;
+        transition: 0.3s;
+      }
+
+      .btn-secondary:hover {
+        background: #ffd700;
+        color: black;
       }
 
       footer {
@@ -145,13 +298,26 @@
           <li><a href="{{ path('home') }}">Home</a></li>
           <li><a href="{{ path('about') }}">About</a></li>
           <li><a href="{{ path('products') }}">Products</a></li>
-          <li><a href="#">Contact Us</a></li>
+          <li><a href="{{ path('contact') }}">Contact Us</a></li>
         </ul>
         <a href="#" class="login-btn">Login</a>
       </div>
     </nav>
 
-    {% block body %}{% endblock %}
+    {% block body %}
+    <main class="dashboard">
+        <aside class="sidebar">
+            <ul>
+               
+              
+            </ul>
+        </aside>
+
+        <section class="content">
+            {% block dashboard_content %}{% endblock %}
+        </section>
+    </main>
+    {% endblock %}
 
     <footer>
       &copy; 2025 Puntual'sHarvest. All rights reserved.

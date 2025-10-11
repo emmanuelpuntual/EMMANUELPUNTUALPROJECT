@@ -1,0 +1,153 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Product{% endblock %}
+
+{% block body %}
+<div class="form-wrapper">
+    <div class="form-card">
+        <h2 class="form-title">Edit Product</h2>
+
+        {{ form_start(form, { 'attr': {'class': 'product-form'} }) }}
+            
+            <div class="form-group">
+                {{ form_label(form.name, 'Product Name') }}
+                {{ form_widget(form.name, {'attr': {'class': 'form-control'}}) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.description, 'Description') }}
+                {{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': 4}}) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.farmerId, 'Farmer ID') }}
+                {{ form_widget(form.farmerId, {'attr': {'class': 'form-control'}}) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.price, 'Price') }}
+                {{ form_widget(form.price, {'attr': {'class': 'form-control'}}) }}
+            </div>
+
+            <button class="btn-submit">Update</button>
+
+        {{ form_end(form) }}
+
+        <form method="post" action="{{ path('app_product_delete', {'id': product.id}) }}" 
+              onsubmit="return confirm('Are you sure you want to delete this item?');" 
+              class="delete-form">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ product.id) }}">
+            <button class="btn-delete">Delete</button>
+        </form>
+
+        <a href="{{ path('app_product_index') }}" class="back-link">← Back to list</a>
+    </div>
+</div>
+
+<style>
+    .form-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 130px 20px 40px; /* ⬅️ added top padding to create space below navbar */
+    }
+
+    .form-card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        width: 100%;
+        max-width: 600px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+
+    .form-title {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 26px;
+        font-weight: bold;
+        color: #2d572c;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        margin-bottom: 6px;
+        display: block;
+        color: #444;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        transition: border-color 0.3s;
+        color: #000;
+        background-color: #fff;
+    }
+
+    .form-control:focus {
+        border-color: #2d572c;
+        outline: none;
+        box-shadow: 0 0 5px rgba(45, 87, 44, 0.2);
+    }
+
+    .btn-submit {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        background: #2d572c;
+        color: #fff;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .btn-submit:hover {
+        background: #1e3f1d;
+    }
+
+    .delete-form {
+        display: flex;
+        justify-content: center;
+        margin-top: 15px;
+    }
+
+    .btn-delete {
+        padding: 12px 30px;
+        background: #c0392b;
+        color: #fff;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    .btn-delete:hover {
+        background: #922b21;
+    }
+
+    .back-link {
+        display: block;
+        margin-top: 15px;
+        text-align: center;
+        color: #2d572c;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}

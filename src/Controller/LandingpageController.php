@@ -30,6 +30,13 @@ final class LandingpageController extends AbstractController
 
         ]);
     }
+    #[Route('/contact', name: 'contact')]
+    public function contact(): Response
+    {
+        return $this->render('landingpage/contact.html.twig', [
+
+        ]);
+    }
 
     #[Route('/shop', name: 'shop')]
     public function shop(): Response
@@ -38,6 +45,7 @@ final class LandingpageController extends AbstractController
 
         ]);
     }
+
 }
 
 

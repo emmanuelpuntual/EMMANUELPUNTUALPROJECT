@@ -1,3 +1,7 @@
 body {
-    background: rgba(82, 230, 104, 0.3);
+    background-color: lightgray;
 }
+
+
+@import "tailwindcss";
+@source not "../../public";

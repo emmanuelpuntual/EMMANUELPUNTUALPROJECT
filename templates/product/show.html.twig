@@ -1,0 +1,122 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Product Details{% endblock %}
+
+{% block body %}
+<div class="details-wrapper">
+    <div class="details-card">
+        <h2 class="details-title">Product Details</h2>
+
+        <div class="details-item">
+            <span class="details-label">Name:</span>
+            <span class="details-value">{{ product.name }}</span>
+        </div>
+
+        <div class="details-item">
+            <span class="details-label">Description:</span>
+            <span class="details-value">{{ product.description }}</span>
+        </div>
+
+        <div class="details-item">
+            <span class="details-label">Farmer ID:</span>
+            <span class="details-value">{{ product.farmerId }}</span>
+        </div>
+
+        <div class="details-item">
+            <span class="details-label">Price:</span>
+            <span class="details-value">₱{{ product.price }}</span>
+        </div>
+
+        <div class="details-actions">
+            <a href="{{ path('app_product_index') }}" class="btn-secondary">← Back to list</a>
+            <a href="{{ path('app_product_edit', {'id': product.id}) }}" class="btn-primary">✏ Edit</a>
+            {{ include('product/_delete_form.html.twig') }}
+        </div>
+    </div>
+</div>
+
+<style>
+    .details-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start; /* keep it below navbar */
+        padding: 80px 20px 40px; /* ⬅️ added top padding for navbar space */
+        min-height: calc(100vh - 160px); /* keeps it well-centered overall */
+    }
+
+    .details-card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        width: 100%;
+        max-width: 600px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+        margin-top: 40px; /* ⬅️ optional extra gap */
+    }
+
+    .details-title {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 26px;
+        font-weight: bold;
+        color: #2d572c;
+    }
+
+    .details-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .details-item:last-child {
+        border-bottom: none;
+    }
+
+    .details-label {
+        font-weight: 600;
+        color: #444;
+    }
+
+    .details-value {
+        color: #222;
+    }
+
+    .details-actions {
+        margin-top: 25px;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-weight: bold;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+        transition: background 0.3s ease;
+    }
+
+    .btn-primary {
+        background: #2d572c;
+        color: #fff;
+        border: none;
+    }
+
+    .btn-primary:hover {
+        background: #1e3f1d;
+    }
+
+    .btn-secondary {
+        background: #eee;
+        color: #2d572c;
+    }
+
+    .btn-secondary:hover {
+        background: #ddd;
+    }
+</style>
+{% endblock %}
