@@ -4,98 +4,320 @@
 
 {% block body %}
 <style>
-
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto+Slab:wght@700&display=swap');
 
-
+/* Shared Fonts */
 .hero h1, 
 .section h2 {
-  font-family: 'Roboto Slab', serif; /* 👈 headers use Roboto Slab */
+  font-family: 'Roboto Slab', serif;
   font-weight: 700;
 }
 
 .hero p, 
 .section p {
-   font-family: 'Open Sans', sans-serif;
+  font-family: 'Open Sans', sans-serif;
 }
 
-  html, body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    overflow-x: hidden; /* allow vertical scroll */
-    font-family: 'Open Sans', sans-serif; 
-  }
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+  font-family: 'Open Sans', sans-serif;
+}
 
-  /* Hero Section */
-  .hero {
-    position: relative;
-    width: 100%;
-  }
+/* ✅ HERO SECTION */
+.hero {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: #000;
+  margin-top: 80px;
+  min-height: 70vh;
+}
 
-  .hero img {
-    display: block;
-    width: 100%;
-    height: auto; /* keeps full image proportions */
-  }
+.hero-content {
+  position: relative;
+  text-align: center;
+  color: white;
+  z-index: 2;
+  max-width: 800px;
+  padding: 60px 20px;
+}
 
-  /* Overlay content */
-  .hero-content {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    color: white;
-    z-index: 2;
-    max-width: 800px;
-    padding: 20px;
-  }
+.hero img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out, transform 2s ease-in-out;
+}
 
-  .hero::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.5); /* dark overlay */
-    z-index: 1;
-  }
+.hero img.active {
+  opacity: 1;
+  transform: translateX(-50%) scale(1.08);
+}
 
-  .hero h1 {
-    font-size: 3.5rem;
-    margin-bottom: 20px;
-  }
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1;
+}
 
-  .hero p {
-    font-size: 1.5rem;
-    line-height: 1.6;
-  }
+.hero h1 {
+  font-size: 3.8rem;
+  margin-bottom: 20px;
+}
 
-  
-  .section {
-    padding: 80px 20px;
-    background: #f5f5f5;
-    text-align: center;
-    color: #333;
-  }
+.hero p {
+  font-size: 1.6rem;
+  line-height: 1.6;
+}
+
+/* ✅ TASTE THE FRESHNESS SECTION */
+.section {
+  padding: 100px 20px;
+  background: #f5f5f5;
+  text-align: center;
+  color: #333;
+  margin-top: 0;
+}
+
+.section h2 {
+  font-size: 2.5rem;
+  color: #2e7d32;
+  margin-bottom: 20px;
+}
+
+.section p {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+/* ✅ Features Grid */
+.features-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 30px;
+}
+
+.feature {
+  background: white;
+  padding: 40px 20px;
+  border-radius: 15px;
+  width: 250px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centers content horizontally */
+  justify-content: center; /* Centers content vertically */
+  text-align: center;
+  height: 280px; /* Makes card height consistent */
+}
+
+
+.feature:hover {
+  transform: translateY(-5px);
+}
+
+.feature img {
+  width: 70px;
+  height: 70px;
+  margin-bottom: 20px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.feature h3 {
+  font-size: 1.2rem;
+  color: #2e7d32;
+  margin-bottom: 10px;
+ font-weight: bold
+}
+
+.feature p {
+  color: #555;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* ✅ CTA Button */
+.cta-btn {
+  display: inline-block;
+  background: #ffcc00;
+  color: #333;
+  padding: 12px 30px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 50px;
+  transition: background 0.3s ease;
+}
+
+.cta-btn:hover {
+  background: #ffd633;
+}
+
+/* ✅ CUSTOMER TESTIMONIALS */
+.testimonials {
+  background: #ffffff;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.testimonials h2 {
+  font-family: 'Roboto Slab', serif;
+  font-size: 2.5rem;
+  margin-bottom: 50px;
+  color: #2e7d32;
+}
+
+.testimonial-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.testimonial-card {
+  background: #f8f8f8;
+  border-radius: 15px;
+  padding: 30px 25px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centers image & text */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+}
+
+.testimonial-img {
+  display: block;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 3px solid #2e7d32; /* adds subtle green ring */
+}
+
+.testimonial-name {
+  font-weight: 700;
+  color: #333;
+  margin-top: 10px;
+  font-size: 1.1rem;
+}
+
+.testimonial-text {
+  font-size: 1rem;
+  color: #555;
+  margin-top: 10px;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.6;
+}
 </style>
 
+<!-- ✅ HERO SECTION -->
 <div class="hero">
-  <img src="{{ asset('images/vegetable-landingpage.jpg') }}" alt="Landing Banner">
+  <img src="{{ asset('images/vegetable-landingpage.jpg') }}" class="active" alt="Slide 1">
+  <img src="{{ asset('images/FARM.jpg') }}" alt="Slide 2">
+  <img src="{{ asset('images/agriculture.jpg') }}" alt="Slide 3">
+
   <div class="hero-content">
     <h1>Welcome to Puntual's Harvest</h1>
-    <p>
-      "Fresh from the Farm, Straight to Your Table." 
-    </p>
+    <p>"Fresh from the Farm, Straight to Your Table."</p>
   </div>
 </div>
 
+<!-- ✅ TASTE THE FRESHNESS SECTION -->
 <div class="section">
-  <h2></h2>
-  <p>
-    Taste the freshness. Order now and get your veggies delivered!
-  </p>
+  <h2>Taste the Freshness</h2>
+  <p>Discover farm-fresh vegetables grown with care — delivered right to your doorstep.</p>
+
+  <div class="features-grid">
+    <div class="feature">
+      <img src="{{ asset('images/fresh_icon.png') }}" alt="Fresh">
+      <h3>Freshly Harvested</h3>
+      <p>Picked and delivered within 24 hours.</p>
+    </div>
+    <div class="feature">
+      <img src="{{ asset('images/sustainably_grown.png') }}" alt="Sustainable">
+      <h3>Sustainably Grown</h3>
+      <p>We care for our soil and your health.</p>
+    </div>
+    <div class="feature">
+      <img src="{{ asset('images/fast_delivery.png') }}" alt="Delivery">
+      <h3>Fast Delivery</h3>
+      <p>Fresh produce brought right to your door.</p>
+    </div>
+    <div class="feature">
+      <img src="{{ asset('images/locally_grown.png') }}" alt="Family Farm">
+      <h3>Locally Grown</h3>
+      <p>Support your local farmers and community.</p>
+    </div>
+  </div>
+
+  
 </div>
+
+<!-- ✅ CUSTOMER TESTIMONIALS SECTION -->
+<section class="testimonials">
+  <h2>What Our Customers Say</h2>
+  <div class="testimonial-container">
+    
+    <div class="testimonial-card">
+      <img src="{{ asset('images/COSTUMER1.jpg') }}" alt="Customer 1" class="testimonial-img">
+      <div class="testimonial-name">The Rock</div>
+      <div class="testimonial-text">"The veggies are always fresh and delivered on time. I love supporting local farms!"</div>
+    </div>
+
+    <div class="testimonial-card">
+      <img src="{{ asset('images/lloyd.jpg') }}" alt="Customer 2" class="testimonial-img">
+      <div class="testimonial-name">Lloyd Cedrick Daño</div>
+      <div class="testimonial-text">"Best farm produce I've ever ordered online. Great taste and great service!"</div>
+    </div>
+
+    <div class="testimonial-card">
+      <img src="{{ asset('images/johnny.jpg') }}" alt="Customer 3" class="testimonial-img">
+      <div class="testimonial-name">Johnny Sins</div>
+      <div class="testimonial-text">"The freshness is unmatched. Highly recommend Puntual’s Harvest to everyone!"</div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  const slides = document.querySelectorAll('.hero img');
+  let current = 0;
+
+  function showNextSlide() {
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+  }
+
+  setInterval(showNextSlide, 5000);
+</script>
 {% endblock %}

@@ -1,0 +1,136 @@
+{% extends "base.html.twig" %}
+
+{% block body %}
+<div class="form-wrapper">
+    <div class="form-card">
+        <h2 class="form-title">Add New Product</h2>
+
+        {{ form_start(form, { 'attr': {'class': 'product-form'} }) }}
+            
+            <div class="form-group">
+                {{ form_row(form.name, {
+                    'label': 'Product Name',
+                    'attr': {'class': 'form-control'}
+                }) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_row(form.description, {
+                    'label': 'Description',
+                    'attr': {'class': 'form-control', 'rows': 4}
+                }) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_row(form.farmerId, {
+                    'label': 'Farmer ID',
+                    'attr': {'class': 'form-control'}
+                }) }}
+            </div>
+
+            <div class="form-group">
+                {{ form_row(form.price, {
+                    'label': 'Price',
+                    'attr': {'class': 'form-control'}
+                }) }}
+            </div>
+
+            <button type="submit" class="btn-submit">Save</button>
+
+        {{ form_end(form) }}
+
+        <a href="{{ path('app_product_index') }}" class="back-link">← Back to list</a>
+    </div>
+</div>
+
+<style>
+    .form-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 80px 20px 40px; /* ⬅️ Added top padding for space from nav */
+        min-height: calc(100vh - 160px); /* Keeps it vertically centered overall */
+    }
+
+    .form-card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        width: 100%;
+        max-width: 600px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+        margin-top: 40px; /* ⬅️ Additional optional space */
+    }
+
+    .form-title {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 26px;
+        font-weight: bold;
+        color: #2d572c;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        transition: border-color 0.3s;
+        color: #000;
+        background-color: #fff;
+    }
+
+    .form-control[readonly] {
+        background-color: #f5f5f5;
+        cursor: not-allowed;
+    }
+
+    .form-control:focus {
+        border-color: #2d572c;
+        outline: none;
+        box-shadow: 0 0 5px rgba(45, 87, 44, 0.2);
+    }
+
+    .btn-submit {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        background: #2d572c;
+        color: #fff;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .btn-submit:hover {
+        background: #1e3f1d;
+    }
+
+    .back-link {
+        display: block;
+        margin-top: 15px;
+        text-align: center;
+        color: #2d572c;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .back-link:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
