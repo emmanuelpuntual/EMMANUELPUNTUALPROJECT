@@ -1,0 +1,244 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Shop | Puntual’s Harvest{% endblock %}
+
+{% block stylesheets %}
+  {{ parent() }}
+  <style>
+    main {
+      background-color: #f8fafc;
+      min-height: 100vh;
+      padding: 40px 0;
+    }
+
+    .shop-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .shop-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .shop-header h1 {
+      font-size: 2.5rem;
+      color: #1a202c;
+      margin-bottom: 10px;
+    }
+
+    .shop-header p {
+      color: #718096;
+      font-size: 1.1rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      background-color: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 15px 20px;
+    }
+
+    .product-info h2 {
+      font-size: 1.2rem;
+      color: #2d3748;
+      margin-bottom: 5px;
+    }
+
+    .product-price {
+      font-weight: bold;
+      color: #38a169;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .add-to-cart-btn {
+      display: inline-block;
+      background-color: #38a169;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background-color 0.3s;
+      cursor: pointer;
+       text-decoration: none;
+    }
+
+    .add-to-cart-btn:hover {
+      background-color: #2f855a;
+    }
+
+    /* Modal styling */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      padding: 25px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal h2 {
+      color: #2d3748;
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .modal p {
+      color: #4a5568;
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .modal .modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-cancel, .btn-confirm {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+       text-decoration: none;
+    }
+
+    .btn-cancel {
+      background-color: #e2e8f0;
+      color: #2d3748;
+    }
+
+    .btn-confirm {
+      background-color: #38a169;
+      color: #fff;
+    }
+
+    .btn-confirm:hover {
+      background-color: #2f855a;
+    }
+
+    .btn-cancel:hover {
+      background-color: #cbd5e0;
+    }
+  </style>
+{% endblock %}
+
+{% block body %}
+<main>
+  <div class="shop-container">
+    <div class="shop-header">
+      <h1>Our Fresh Harvest</h1>
+      <p>Discover locally grown and organic produce available this season.</p>
+    </div>
+
+    <div class="product-grid">
+      {% for product in products %}
+        <div class="product-card">
+          {# <img src="{{ asset('uploads/products/' ~ product.image) }}" alt="{{ product.name }}" class="product-image"> #}
+
+          <div class="product-info">
+            <h2>{{ product.name }}</h2>
+            <p class="product-price">₱{{ product.price|number_format(2, '.', ',') }}</p>
+            <button 
+              class="add-to-cart-btn"
+              data-name="{{ product.name }}"
+              data-description="{{ product.description }}"
+              data-url="#"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      {% else %}
+        <p style="text-align:center; color:#718096;">No products available right now. Please check back soon!</p>
+      {% endfor %}
+    </div>
+  </div>
+</main>
+
+<!-- Modal -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <h2 id="modalTitle"></h2>
+    <p id="modalDescription"></p>
+    <div class="modal-actions">
+      <button class="btn-cancel" id="cancelBtn">Cancel</button>
+      <a href="#" class="btn-confirm" id="confirmBtn">Add to Cart</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('productModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDescription = document.getElementById('modalDescription');
+  const confirmBtn = document.getElementById('confirmBtn');
+  const cancelBtn = document.getElementById('cancelBtn');
+
+  document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+    button.addEventListener('click', (e) => {
+      e.preventDefault();
+      const name = button.getAttribute('data-name');
+      const description = button.getAttribute('data-description');
+      const url = button.getAttribute('data-url');
+
+      modalTitle.textContent = name;
+      modalDescription.textContent = description || 'No description available.';
+      confirmBtn.setAttribute('href', url);
+      modal.style.display = 'flex';
+    });
+  });
+
+  cancelBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.style.display = 'none';
+  });
+</script>
+{% endblock %}

@@ -1,5 +1,5 @@
-import { startStimulusApp } from '@symfony/stimulus-bundle';
+// assets/bootstrap.js
 
-const app = startStimulusApp();
-// register any custom, 3rd party controllers here
-// app.register('some_controller_name', SomeImportedController);
+// Stimulus disabled — nothing to initialize yet.
+// You can use this file later for global JS setups if needed.
+console.log('Bootstrap initialized (no Stimulus).');

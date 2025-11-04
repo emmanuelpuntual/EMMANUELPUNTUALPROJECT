@@ -1,0 +1,182 @@
+{% extends 'dashboard_base.html.twig' %}
+
+{% block title %}Product Details | Puntual’s Harvest{% endblock %}
+
+{% block stylesheets %}
+  {{ parent() }}
+  <style>
+    main {
+      padding: 10px 20px 60px;
+      background-color: #f8fafc;
+      min-height: calc(100vh - 160px);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .details-card {
+      background: linear-gradient(to bottom right, #ffffff, #f6fff6);
+      padding: 40px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 650px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      border: 1px solid #e0e0e0;
+      transition: all 0.3s ease;
+    }
+
+    .details-card:hover {
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      transform: translateY(-2px);
+    }
+
+    .details-title {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #2E7D32;
+      font-family: 'Roboto Slab', serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .details-image {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .details-image img {
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border: 1px solid #ddd;
+    }
+
+    .details-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .details-item:last-child {
+      border-bottom: none;
+    }
+
+    .details-label {
+      font-weight: 600;
+      color: #2E7D32;
+      font-size: 1rem;
+    }
+
+    .details-value {
+      color: #333;
+      font-size: 1rem;
+      font-weight: 500;
+      text-align: right;
+      max-width: 60%;
+    }
+
+    .details-actions {
+      margin-top: 35px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .details-actions form {
+      margin: 0;
+    }
+
+    .btn-primary,
+    .btn-delete,
+    .btn-secondary {
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.25s ease;
+      border: none;
+      cursor: pointer;
+      min-width: 130px;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #4E944F, #2E7D32);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(to right, #5AAF53, #3D8A35);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(46, 125, 50, 0.3);
+    }
+
+    .btn-delete {
+      background: linear-gradient(to right, #c0392b, #a93226);
+      color: #fff;
+    }
+
+    .btn-delete:hover {
+      background: linear-gradient(to right, #e74c3c, #c0392b);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(192, 57, 43, 0.4);
+    }
+
+    .btn-secondary {
+      background: #E8F5E9;
+      color: #2E7D32;
+      border: 1px solid #C8E6C9;
+    }
+
+    .btn-secondary:hover {
+      background: #C8E6C9;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(46, 125, 50, 0.2);
+    }
+  </style>
+{% endblock %}
+
+{% block dashboard_content %}
+<main>
+  <div class="details-card">
+    <h2 class="details-title">Product Details</h2>
+
+
+    <div class="details-item">
+      <span class="details-label">Name:</span>
+      <span class="details-value">{{ product.name }}</span>
+    </div>
+
+    <div class="details-item">
+      <span class="details-label">Description:</span>
+      <span class="details-value">{{ product.description }}</span>
+    </div>
+
+    <div class="details-item">
+      <span class="details-label">Price:</span>
+      <span class="details-value">₱{{ product.price|number_format(2, '.', ',') }}</span>
+    </div>
+
+    <div class="details-actions">
+      <a href="{{ path('app_products_edit', {'id': product.id}) }}" class="btn-primary">✏ Edit</a>
+
+      <form method="post" action="{{ path('app_products_delete', {'id': product.id}) }}" onsubmit="return confirm('Are you sure you want to delete this product?');">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ product.id) }}">
+        <button class="btn-delete">🗑 Delete</button>
+      </form>
+
+      <a href="{{ path('app_products_index') }}" class="btn-secondary">← Back</a>
+    </div>
+  </div>
+</main>
+{% endblock %}

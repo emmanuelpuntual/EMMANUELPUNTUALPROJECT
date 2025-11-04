@@ -1,0 +1,116 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}About Us | Puntual's Harvest{% endblock %}
+
+{% block body %}
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto+Slab:wght@700&display=swap');
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+  font-family: 'Open Sans', sans-serif;
+  background: linear-gradient(to right, #2E7D32, #88bb8bff);
+}
+
+/* General Section Wrapper */
+.about-section {
+  width: 100%;
+  padding: 100px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f5f5f5;
+}
+
+/* Card Container */
+.about-container {
+  background: #fff;
+  padding: 60px 40px;
+  max-width: 900px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-container:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+}
+
+/* Headings */
+.about-container h1 {
+  font-family: 'Roboto Slab', serif;
+  font-weight: 700;
+  font-size: 2.8rem;
+  color: #2E7D32;
+  margin-bottom: 20px;
+}
+
+/* Paragraphs */
+.about-container p {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 0;
+}
+
+/* Section Variations */
+.about-section:nth-child(odd) {
+  background: #e8f5e9; /* light green tint for alternating sections */
+}
+
+.about-section:nth-child(even) {
+  background: #f5f5f5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-container {
+    padding: 40px 25px;
+  }
+
+  .about-container h1 {
+    font-size: 2rem;
+  }
+
+  .about-container p {
+    font-size: 1rem;
+  }
+}
+</style>
+
+<!-- About Us -->
+<section class="about-section">
+  <div class="about-container">
+    <h1>About Us</h1>
+    <p>
+      “At <strong>Puntual’s Harvest</strong>, quality matters. We take pride in growing vegetables naturally, ensuring they’re fresh, nutritious, and free from harmful practices. From seed to harvest, you can trust us to deliver the best produce every season.”
+    </p>
+  </div>
+</section>
+
+<!-- Mission -->
+<section class="about-section">
+  <div class="about-container">
+    <h1>Mission</h1>
+    <p>
+      “To deliver fresh and sustainable farm products directly to customers through a seamless online platform. We are committed to supporting local farmers, promoting healthy lifestyles, and making farm-to-table produce accessible with just a few clicks.”
+    </p>
+  </div>
+</section>
+
+<!-- Vision -->
+<section class="about-section">
+  <div class="about-container">
+    <h1>Vision</h1>
+    <p>
+      "To be the most trusted farm-to-home e-commerce platform in the region, bridging farmers and communities through technology, ensuring food security, and fostering a future where fresh, local produce is only a tap away."
+    </p>
+  </div>
+</section>
+{% endblock %}

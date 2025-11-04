@@ -1,0 +1,37 @@
+
+
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${puntual_harvest_root_password}
+      MYSQL_DATABASE: ${puntual_harvest_db}
+      MYSQL_USER: ${puntual_harvest_user}
+      MYSQL_PASSWORD: ${puntual_harvest_password}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - puntual_harvest_network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: ${puntual_harvest_user}
+      PMA_PASSWORD: ${puntual_harvest_password}
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql
+    networks:
+      - puntual_harvest_network
+
+volumes:
+  mysql_data:
+
+networks:
+  puntual_harvest_network:

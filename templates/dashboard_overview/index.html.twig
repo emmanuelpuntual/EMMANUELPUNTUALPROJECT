@@ -1,0 +1,190 @@
+{% extends 'dashboard_base.html.twig' %}
+
+{% block title %}Dashboard Overview | Puntual’s Harvest{% endblock %}
+
+{% block stylesheets %}
+  {{ parent() }}
+  <style>
+    /* 🌿 Dashboard Layout */
+    .dashboard-overview {
+      background-color: #f8fafc;
+      padding: 30px 40px;
+      width: 100%;
+      min-height: calc(100vh - 70px);
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .dashboard-header h1 {
+      font-family: 'Roboto Slab', serif;
+      font-weight: 900;
+      color: #2E7D32;
+      font-size: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .dashboard-header p {
+      color: #555;
+      font-size: 1rem;
+      margin-top: 8px;
+    }
+
+    /* 🌾 Info Cards */
+    .stats-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: linear-gradient(to bottom right, #ffffff, #f6fff6);
+      border-radius: 16px;
+      padding: 25px 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #e0e0e0;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .card i {
+      font-size: 2rem;
+      color: #2E7D32;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-weight: 600;
+      color: #2E7D32;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .card-value {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* 🌾 Recent Activity */
+    .recent-section {
+      background: #fff;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      border: 1px solid #e0e0e0;
+    }
+
+    .recent-section h2 {
+      color: #2E7D32;
+      font-family: 'Roboto Slab', serif;
+      font-weight: 700;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+      border-bottom: 2px solid #C8E6C9;
+      padding-bottom: 10px;
+    }
+
+    .recent-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .recent-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+      color: #333;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .recent-list li:last-child {
+      border-bottom: none;
+    }
+
+    .recent-list i {
+      color: #2E7D32;
+      font-size: 1.1rem;
+    }
+
+    /* 🌿 Responsive */
+    @media (max-width: 768px) {
+      .dashboard-header h1 {
+        font-size: 1.6rem;
+      }
+      .dashboard-overview {
+        padding: 20px;
+      }
+    }
+  </style>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="dashboard-overview">
+
+  <!-- Header -->
+  <div class="dashboard-header">
+    <div>
+      <h1>Welcome, Admin 🌿</h1>
+      <p>Here’s a quick look at Puntual’s Harvest performance today.</p>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-cards">
+    <div class="card">
+      <i class="fas fa-boxes-stacked"></i>
+      <div class="card-title">Total Products</div>
+      <div class="card-value">{{ totalProducts ?? 0 }}</div>
+    </div>
+
+    <div class="card">
+      <i class="fas fa-layer-group"></i>
+      <div class="card-title">Categories</div>
+      <div class="card-value">{{ totalCategories ?? 0 }}</div>
+    </div>
+
+    <div class="card">
+      <i class="fas fa-users"></i>
+      <div class="card-title">Active Users</div>
+      <div class="card-value">{{ totalUsers ?? 0 }}</div>
+    </div>
+
+    <div class="card">
+      <i class="fas fa-peso-sign"></i>
+      <div class="card-title">Total Revenue</div>
+      <div class="card-value">₱{{ totalRevenue|default('0.00') }}</div>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="recent-section">
+  <h2>Recent Products</h2>
+  <ul class="recent-list">
+    {% for product in latestProducts %}
+      <li><i class="fas fa-plus-circle"></i> New product <strong>"{{ product.name }}"</strong> added.</li>
+    {% else %}
+      <li>No recent products found.</li>
+    {% endfor %}
+  </ul>
+</div>
+</div>
+{% endblock %}

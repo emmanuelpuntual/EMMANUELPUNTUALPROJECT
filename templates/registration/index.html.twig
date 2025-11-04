@@ -1,0 +1,231 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Register | Puntual’s Harvest{% endblock %}
+
+{% block stylesheets %}
+<style>
+  body {
+    background: linear-gradient(to bottom right, #E8F5E9, #F1F8E9);
+    font-family: 'Open Sans', sans-serif;
+    color: #2E7D32;
+    margin: 0;
+    padding: 0;
+  }
+
+  main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .register-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    padding: 40px 50px;
+    width: 100%;
+    max-width: 480px;
+    border: 1px solid #E0E0E0;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .register-card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transform: translateY(-3px);
+  }
+
+  .register-title {
+    text-align: center;
+    font-family: 'Roboto Slab', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: #2E7D32;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  label {
+    font-weight: 600;
+    color: #2E7D32;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+  }
+
+  input:focus,
+  textarea:focus {
+    border-color: #4E944F;
+    outline: none;
+    box-shadow: 0 0 6px rgba(46, 125, 50, 0.3);
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+  }
+
+  .checkbox-group label {
+    margin: 0;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  .btn-register {
+    background: linear-gradient(to right, #4E944F, #2E7D32);
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+  }
+
+  .btn-register:hover {
+    background: linear-gradient(to right, #5AAF53, #3D8A35);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(46, 125, 50, 0.3);
+  }
+
+  .back-link {
+    display: inline-block;
+    text-align: center;
+    margin-top: 15px;
+    text-decoration: none;
+    color: #2E7D32;
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+
+  .back-link:hover {
+    color: #388E3C;
+    text-decoration: underline;
+  }
+
+  /* ✅ Success Message (Animated) */
+  .success-message {
+    background: #E8F5E9;
+    border: 1px solid #C8E6C9;
+    color: #2E7D32;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 25px;
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .success-message a {
+    display: inline-block;
+    margin-top: 12px;
+    background: linear-gradient(to right, #4E944F, #2E7D32);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+  }
+
+  .success-message a:hover {
+    background: linear-gradient(to right, #5AAF53, #3D8A35);
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3);
+  }
+
+  ul.form-errors {
+    list-style: none;
+    padding: 8px;
+    margin-top: 6px;
+    font-size: 0.9rem;
+    color: #c62828;
+    background: #ffebee;
+    border: 1px solid #ffcdd2;
+    border-radius: 6px;
+  }
+</style>
+{% endblock %}
+
+{% block body %}
+<main>
+  <div class="register-card">
+    <h2 class="register-title">Register</h2>
+
+    {% if app.session.flashbag.peek('success') %}
+      <div class="success-message">
+        <p>✅ {{ app.session.flashbag.get('success')[0] }}</p>
+        <a href="{{ path('app_landingpage') }}">🏡 Back to Homepage</a>
+      </div>
+      <script>
+        // Optional auto-redirect after 3 seconds
+        setTimeout(() => {
+          window.location.href = "{{ path('app_landingpage') }}";
+        }, 3000);
+      </script>
+    {% endif %}
+
+    {{ form_start(form) }}
+      <div class="form-group">
+        {{ form_label(form.fname, 'First Name') }}
+        {{ form_widget(form.fname, {'attr': {'placeholder': 'Enter your first name'}}) }}
+      </div>
+
+      <div class="form-group">
+        {{ form_label(form.lname, 'Last Name') }}
+        {{ form_widget(form.lname, {'attr': {'placeholder': 'Enter your last name'}}) }}
+      </div>
+
+      <div class="form-group">
+        {{ form_label(form.email, 'Email Address') }}
+        {{ form_widget(form.email, {'attr': {'placeholder': 'Enter your email'}}) }}
+      </div>
+
+      <div class="form-group">
+        {{ form_label(form.address, 'Address') }}
+        {{ form_widget(form.address, {'attr': {'placeholder': 'Enter your address'}}) }}
+      </div>
+
+      <div class="checkbox-group">
+        {{ form_widget(form.isFarmer) }}
+        {{ form_label(form.isFarmer, 'I am a farmer') }}
+      </div>
+
+      <button type="submit" class="btn-register">🌱 Register</button>
+    {{ form_end(form) }}
+
+    <a href="{{ path('app_landingpage') }}" class="back-link">← Back to Homepage</a>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,198 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gallery | Puntual’s Harvest{% endblock %}
+
+{% block body %}
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto+Slab:wght@700&display=swap');
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Open Sans', sans-serif;
+  background: #fff;
+  overflow-x: hidden;
+}
+
+/* General Section Styling */
+.products-section {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+/* ✅ Fresh Vegetables = Green Gradient Background */
+.products-section.vegetables {
+  background: linear-gradient(to right, #2E7D32, #88bb8bff);
+}
+
+/* ✅ Animal Products = White Background */
+.products-section.animals {
+  background: #ffffff;
+}
+
+/* Section Title */
+.products-section h2,
+.products-section h3 {
+  font-family: 'Roboto Slab', serif;
+  font-size: 2.8rem;
+  margin-bottom: 50px;
+}
+
+.products-section.vegetables h2 {
+  color: #f0f3f0ff;
+}
+
+.products-section.animals h3 {
+  color: #2E7D32;
+}
+
+/* Grid Layout (3x3 fixed) */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Product Card */
+.product-item {
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-item:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Product Image */
+.product-item img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Product Name */
+.product-name {
+  padding: 15px;
+  font-size: 1.2rem;
+  color: #333;
+  background: #fff;
+  font-weight: 600;
+  border-top: 1px solid #eee;
+}
+
+/* Shop Button */
+.shop-button {
+  display: inline-block;
+  margin-top: 60px;
+  padding: 18px 60px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  background: #2E7D32;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.shop-button:hover {
+  background: #256f2c;
+  transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .products-section h2, .products-section h3 {
+    font-size: 2rem;
+  }
+
+  .shop-button {
+    padding: 14px 40px;
+    font-size: 1.1rem;
+  }
+}
+</style>
+
+<!-- 🥬 FRESH VEGETABLES -->
+<section class="products-section vegetables">
+  <h2>Fresh Vegetables</h2>
+  <div class="products-grid">
+    <div class="product-item">
+      <img src="{{ asset('images/tomatoes.jpg') }}" alt="Tomatoes">
+      <div class="product-name">Tomatoes</div>
+    </div>
+    <div class="product-item">
+      <img src="{{ asset('images/onion.jpg') }}" alt="Onion">
+      <div class="product-name">Onion</div>
+    </div>
+    <div class="product-item">
+      <img src="{{ asset('images/potatoes.jpg') }}" alt="Potatoes">
+      <div class="product-name">Potatoes</div>
+    </div>
+    <div class="product-item">
+      <img src="{{ asset('images/carrots.jpg') }}" alt="Carrots">
+      <div class="product-name">Carrots</div>
+    </div>
+    <div class="product-item">
+      <img src="{{ asset('images/cabbage.jpg') }}" alt="Cabbage">
+      <div class="product-name">Cabbage</div>
+    </div>
+    <div class="product-item">
+      <img src="{{ asset('images/spinach.jpg') }}" alt="Spinach">
+      <div class="product-name">Spinach</div>
+    </div>
+  </div>
+</section>
+
+<!-- 🐄 ANIMAL PRODUCTS -->
+<section class="products-section animals">
+  <h3>Animal Products</h3>
+  <div class="products-grid">
+    <div class="product-item">
+      <img src="{{ asset('images/honey.jpg') }}" alt="Honey">
+      <div class="product-name">Honey</div>
+    </div>
+    <div class="product-item">
+      <img src="{{ asset('images/cheese.jpg') }}" alt="Cheese">
+      <div class="product-name">Cheese</div>
+    </div>
+    <div class="product-item">
+      <img src="{{ asset('images/eggs.jpg') }}" alt="Eggs">
+      <div class="product-name">Eggs</div>
+    </div>
+    <div class="product-item">
+      <img src="{{ asset('images/beef.jpg') }}" alt="Beef">
+      <div class="product-name">Beef</div>
+    </div>
+    <div class="product-item">
+      <img src="{{ asset('images/pork.jpg') }}" alt="Pork">
+      <div class="product-name">Pork</div>
+    </div>
+    <div class="product-item">
+      <img src="{{ asset('images/lamb.jpg') }}" alt="Lamb">
+      <div class="product-name">Lamb</div>
+    </div>
+  </div>
+
+  <a href="{{ path('app_shop') }}" class="shop-button" > Shop Now</a>
+</section>
+{% endblock %}
