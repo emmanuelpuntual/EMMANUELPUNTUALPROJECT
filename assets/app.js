@@ -1,14 +1,13 @@
 import './bootstrap.js';
 import './styles/app.css';
+import './styles/landingpage.css';
+import './styles/dashboard.css';
 
 // ✅ jQuery
 import $ from 'jquery';
 window.$ = $;
 window.jQuery = $;
 
-// ✅ DataTables (offline via npm / Encore)
-import 'datatables.net-dt';
-import 'datatables.net-dt/css/dataTables.dataTables.css';
 
 // ✅ Initialize DataTables safely
 $(document).ready(function() {
